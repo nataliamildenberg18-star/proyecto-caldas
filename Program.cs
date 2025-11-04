@@ -1,6 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using Npgsql.EntityFrameworkCore.PostgreSQL;
 using proyecto_caldas.Data;
+using proyecto_caldas.implementation;
+using proyecto_caldas.Services;
 var builder = WebApplication.CreateBuilder(args);
 
 
@@ -11,7 +13,10 @@ var connectionString = builder.Configuration
 
 builder.Services.AddDbContext<DBContext>(options =>
     options.UseNpgsql(connectionString)
-); 
+);
+
+builder.Services.AddScoped<IUsuarioservice, UsuarioService>();
+
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
