@@ -1,0 +1,21 @@
+@model proyecto_caldas.Models.Usuario
+
+
+<h1>Registrarse</h1>
+
+@using (Html.BeginForm(actionName: "Register", controllerName: "Usuario", FormMethod.Post))
+{
+    <label>Nombre</label>
+    @Html.TextBoxFor( modelo => modelo.Usuario_Nombre)
+    <br /> 
+    <label>Apellido</label>
+    @Html.TextBoxFor( modelo => modelo.Usuario_Apellido)
+    <br/>
+    <label>Correo    </label>
+    @Html.TextBoxFor(modelo => modelo.Usuario_Correo)
+    <br/>
+    <label>Contraseña</label>
+    @Html.PasswordFor( modelo => modelo.Usuario_Contrasena)
+    <br/>
+    <input type "submit" value="Guardar"/>
+}

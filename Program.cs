@@ -16,6 +16,7 @@ builder.Services.AddDbContext<DBContext>(options =>
 );
 
 builder.Services.AddScoped<IUsuarioservice, UsuarioService>();
+builder.Services.AddScoped<IPaswordServicio, PasswordServicio>();
 
 
 // Add services to the container.

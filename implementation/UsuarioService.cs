@@ -11,14 +11,19 @@ namespace proyecto_caldas.implementation
     public class UsuarioService : IUsuarioservice 
     {
         private readonly DBContext dBContext;
-        public UsuarioService(DBContext dBContext)
+        private readonly IPaswordServicio passwordServicio;
+
+        public UsuarioService(DBContext dBContext, IPaswordServicio passwordServicio)
         {
             this.dBContext = dBContext;
+            this.passwordServicio = passwordServicio; 
+
         }
-        public async void CrearUsuario(Usuario usuario)
+        public async Task CrearUsuario(Usuario usuario)
         { 
            if (usuario != null)
             {
+                usuario.Usuario_Contrasena = passwordServicio.HashPassword(usuario.Usuario_Contrasena);
                 dBContext.Usuario.Add(usuario);
                 await dBContext.SaveChangesAsync();
             }

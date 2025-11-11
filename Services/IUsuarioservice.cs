@@ -9,6 +9,6 @@ namespace proyecto_caldas.Services
 {
     public interface IUsuarioservice
     {
-        void CrearUsuario(Usuario usuario);
+        Task CrearUsuario(Usuario usuario);
     }
 }
