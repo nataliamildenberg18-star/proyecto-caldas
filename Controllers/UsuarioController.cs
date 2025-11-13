@@ -29,12 +29,12 @@ namespace proyecto_caldas.Controllers
                 [Route("register")]
                 public async Task<IActionResult> Register(Usuario usuario)
                 {
-                        if (usuario != null)
+                        if (ModelState.IsValid)
                         {
                                 await usuarioservice.CrearUsuario(usuario);
-                                return Ok("usuario creado");
+                                return RedirectToAction("Index", "Home");
                         }
-                        else
+                        return View(usuario);
                         {
                                 return BadRequest("usuario no puede ser null");
                         }
