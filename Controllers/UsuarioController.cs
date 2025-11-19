@@ -13,7 +13,7 @@ namespace proyecto_caldas.Controllers
 
 {
         [Route("user")]
-        
+
         public class UsuarioController : Controller
 
 
@@ -35,16 +35,14 @@ namespace proyecto_caldas.Controllers
                                 return RedirectToAction("Index", "Home");
                         }
                         return View(usuario);
-                        {
-                                return BadRequest("usuario no puede ser null");
-                        }
+
                 }
                 [HttpGet]
                 [Route("register")]
                 public IActionResult Register()
-        {
+                {
                         return View();
-        }
+                }
         }
 }
 
