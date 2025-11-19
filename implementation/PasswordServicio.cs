@@ -11,18 +11,19 @@ namespace proyecto_caldas.implementation
 {
     public class PasswordServicio : IPaswordServicio
     {
-        public string HashPassword(string password)
+        public string HashPassword(string password, out string salt)
 
         {
             string hashedPassowrd;
-            byte[] salt = new byte[128 / 8];
+            byte[] saltBytes = new byte[128 / 8];
             using (var rng = RandomNumberGenerator.Create())
             {
-                rng.GetBytes(salt);
+                rng.GetBytes(saltBytes);
             }
+            salt = Convert.ToBase64String(saltBytes);
             hashedPassowrd = Convert.ToBase64String(KeyDerivation.Pbkdf2(
 password: password,
-salt: salt,
+salt: saltBytes,
 prf: KeyDerivationPrf.HMACSHA256,
 iterationCount: 100000,
 numBytesRequested: 256 / 8));

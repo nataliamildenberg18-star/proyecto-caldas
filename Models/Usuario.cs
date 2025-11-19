@@ -18,6 +18,16 @@ namespace proyecto_caldas.Models
         [Required(ErrorMessage = "La contraseña es obligatoria")]
         [MinLength(6, ErrorMessage = "La Contraseña debe tener al menos 6 caracteres")]
         public required string Usuario_Contrasena { get; set; }
+        public  string? Usuario_Salt { get; set; }
+    
+
+
+
+
+
+
+
+
         
     }
 }

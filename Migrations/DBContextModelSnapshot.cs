@@ -45,6 +45,10 @@ namespace proyecto_caldas.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<string>("Usuario_Salt")
+                        .IsRequired()
+                        .HasColumnType("text");
+
                     b.HasKey("UserId");
 
                     b.ToTable("Usuario");

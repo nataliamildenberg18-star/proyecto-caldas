@@ -23,7 +23,8 @@ namespace proyecto_caldas.implementation
         { 
            if (usuario != null)
             {
-                usuario.Usuario_Contrasena = passwordServicio.HashPassword(usuario.Usuario_Contrasena);
+                usuario.Usuario_Contrasena = passwordServicio.HashPassword(usuario.Usuario_Contrasena, out string salt);
+                usuario.Usuario_Salt = salt;
                 dBContext.Usuario.Add(usuario);
                 await dBContext.SaveChangesAsync();
             }

@@ -7,6 +7,6 @@ namespace proyecto_caldas.Services
 {
     public interface IPaswordServicio
     {
-        string HashPassword(string password);
+        string HashPassword(string password, out string salt);
     }
 }
