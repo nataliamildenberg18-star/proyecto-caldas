@@ -11,6 +11,14 @@ namespace proyecto_caldas.implementation
 {
     public class PasswordServicio : IPaswordServicio
     {
+        public bool CompararContrasenas(string Contrasena, string ContrasenaBD, string salt)
+        {
+          byte[] SaltBytes = Convert.FromBase64String(salt);
+          string hashedPassowrdToCheck = EncryptPassword(Contrasena, SaltBytes);
+          return hashedPassowrdToCheck == ContrasenaBD;
+            
+        }
+
         public string HashPassword(string password, out string salt)
 
         {
@@ -21,8 +29,13 @@ namespace proyecto_caldas.implementation
                 rng.GetBytes(saltBytes);
             }
             salt = Convert.ToBase64String(saltBytes);
-            hashedPassowrd = Convert.ToBase64String(KeyDerivation.Pbkdf2(
-password: password,
+            hashedPassowrd = EncryptPassword(password, saltBytes);
+            return hashedPassowrd;
+        }
+        private string EncryptPassword(string Contrasena, Byte[] saltBytes)
+        {
+               string hashedPassowrd = Convert.ToBase64String(KeyDerivation.Pbkdf2(
+password: Contrasena,
 salt: saltBytes,
 prf: KeyDerivationPrf.HMACSHA256,
 iterationCount: 100000,
